@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "id": "approved-partner-example",
+    "name": "获授权数据源示例",
+    "kind": "licensed-feed"
+  },
+  "venue": {
+    "id": "wanda-dongguan-south-china-mall",
+    "name": "东莞万达影城华南MALL店",
+    "timezone": "Asia/Shanghai"
+  },
+  "generatedAt": "2026-08-15T06:00:00.000Z",
+  "showtimes": [
+    {
+      "id": "partner-showtime-001",
+      "movieTitle": "示例影片",
+      "startsAt": "2026-08-16T11:30:00.000Z",
+      "auditorium": "IMAX激光GT厅",
+      "format": "IMAX GT",
+      "availability": "available",
+      "quantityBand": "20+",
+      "purchaseUrl": "https://www.maoyan.com/cinema/1485",
+      "observedAt": "2026-08-15T06:00:00.000Z"
+    }
+  ]
+}

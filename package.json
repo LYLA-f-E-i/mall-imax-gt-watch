@@ -1,0 +1,26 @@
+{
+  "name": "mall-imax-gt-watch",
+  "version": "0.1.0",
+  "description": "A compliance-first, read-only availability monitor for Dongguan South China MALL IMAX GT.",
+  "type": "module",
+  "private": false,
+  "engines": {
+    "node": ">=22.8.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "demo": "node src/index.js",
+    "check": "node scripts/check.js",
+    "test": "node --test --test-reporter=spec",
+    "test:coverage": "node --experimental-test-coverage --test --test-coverage-lines=75 --test-coverage-functions=80 --test-coverage-branches=70"
+  },
+  "keywords": [
+    "imax",
+    "cinema",
+    "dongguan",
+    "availability",
+    "notification",
+    "public-interest"
+  ],
+  "license": "AGPL-3.0-only"
+}

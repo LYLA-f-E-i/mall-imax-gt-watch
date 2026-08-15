@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="东莞华南MALL IMAX GT 场次与余票公平提醒器" />
+    <title>华南MALL IMAX GT 公平购票提醒</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav" aria-label="主导航">
+        <a class="brand" href="/" aria-label="首页">
+          <span class="brand-mark" aria-hidden="true">GT</span>
+          <span>FairSeat · 华南MALL</span>
+        </a>
+        <a class="rss-link" href="/feed.xml">RSS 订阅</a>
+      </nav>
+      <div class="hero-content">
+        <p class="eyebrow">PUBLIC-INTEREST · READ-ONLY MONITOR</p>
+        <h1>把开票消息更快、更公平地送到每个人手里。</h1>
+        <p class="lead">
+          监测东莞万达影城华南MALL店 IMAX GT 场次与粗粒度余票状态，统一广播提醒，并一键前往官方或正规渠道手动购票。
+        </p>
+        <div class="guardrails" aria-label="项目边界">
+          <span>只读监测</span><span>共享采集</span><span>公平广播</span><span>人工验证与支付</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="mode-banner" class="mode-banner" aria-live="polite"></section>
+
+      <section class="status-grid" aria-label="服务状态">
+        <article class="stat-card">
+          <span class="stat-label">数据源</span>
+          <strong id="source-name">载入中…</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">最近观测</span>
+          <strong id="last-observed">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">有效场次</span>
+          <strong id="showtime-count">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">采集策略</span>
+          <strong id="poll-policy">—</strong>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SHOWTIMES</p>
+            <h2>IMAX GT 场次</h2>
+          </div>
+          <button id="poll-now" class="secondary-button" type="button">推进演示</button>
+        </div>
+        <div id="showtimes" class="card-list" aria-live="polite">
+          <p class="empty">正在读取场次…</p>
+        </div>
+      </section>
+
+      <section class="two-column section">
+        <div>
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">ALERTS</p>
+              <h2>最近变化</h2>
+            </div>
+          </div>
+          <div id="events" class="timeline" aria-live="polite">
+            <p class="empty">尚无变化事件。</p>
+          </div>
+        </div>
+
+        <aside class="subscription-panel">
+          <p class="eyebrow">SUBSCRIBE</p>
+          <h2>创建公平提醒</h2>
+          <p class="panel-copy">所有订阅者共享同一份采集结果；增加订阅不会增加影院端请求。</p>
+          <form id="subscription-form">
+            <label>
+              提醒名称
+              <input name="name" maxlength="100" required value="我的 IMAX GT 提醒" />
+            </label>
+            <label>
+              影片关键词（逗号分隔，可留空）
+              <input name="keywords" maxlength="200" placeholder="例如：星际穿越, 沙丘" />
+            </label>
+            <label>
+              放映格式
+              <select name="format">
+                <option value="IMAX GT">IMAX GT</option>
+                <option value="">全部格式</option>
+              </select>
+            </label>
+            <label>
+              管理令牌（写操作必需）
+              <input name="token" type="password" autocomplete="off" placeholder="Bearer token" />
+            </label>
+            <button class="primary-button" type="submit">保存提醒</button>
+            <p id="form-result" class="form-result" aria-live="polite"></p>
+          </form>
+          <div id="subscriptions" class="subscriptions"></div>
+        </aside>
+      </section>
+
+      <section class="principles section">
+        <p class="eyebrow">FAIRNESS BY DESIGN</p>
+        <h2>速度来自更好的信息分发，而不是占住别人的座位。</h2>
+        <div class="principle-grid">
+          <article><strong>一次采集，多人共享</strong><p>订阅人数不会放大上游请求量。</p></article>
+          <article><strong>变化才通知</strong><p>状态去重、售罄恢复与新增场次精准触发。</p></article>
+          <article><strong>人工完成交易</strong><p>登录、验证码、选座、下单和支付始终留在官方或正规渠道。</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>非万达电影、儒意电影、IMAX 或猫眼官方产品。数据可能延迟，请以官方渠道为准。</p>
+      <p><a href="https://github.com/LYLA-f-E-i/mall-imax-gt-watch">获取对应源码</a> · <a href="https://github.com/LYLA-f-E-i/mall-imax-gt-watch/blob/main/LICENSE">AGPL-3.0-only</a> · 不提供任何担保</p>
+    </footer>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

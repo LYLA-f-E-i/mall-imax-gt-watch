@@ -1,0 +1,10 @@
+.git
+.github
+.env*
+!.env.example
+data
+work
+outputs
+coverage
+node_modules
+*.log

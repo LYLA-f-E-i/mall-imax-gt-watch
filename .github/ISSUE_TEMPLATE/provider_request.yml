@@ -1,0 +1,49 @@
+name: Provider 接入申请
+description: 申请接入官方公开或已获书面授权的数据源
+title: "[Provider] "
+labels: [provider, needs-review]
+body:
+  - type: markdown
+    attributes:
+      value: 未提供授权证据、或涉及登录态/锁座/验证码绕过的请求不会受理。
+  - type: input
+    id: source
+    attributes:
+      label: 数据源与运营主体
+    validations:
+      required: true
+  - type: input
+    id: documentation
+    attributes:
+      label: 官方 API 文档或可公开授权摘要 URL
+    validations:
+      required: true
+  - type: input
+    id: terms
+    attributes:
+      label: 条款 URL 与最近审核日期
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 获准字段、用途和部署范围
+    validations:
+      required: true
+  - type: input
+    id: rate
+    attributes:
+      label: 最小间隔与每日预算
+    validations:
+      required: true
+  - type: checkboxes
+    id: guarantees
+    attributes:
+      label: 安全保证
+      options:
+        - label: 仅场次级只读数据，不含座位图、座位号或 hold token
+          required: true
+        - label: 不需要 Cookie、用户登录态、验证码或私有接口逆向
+          required: true
+        - label: CI fixture 已脱敏且测试不会访问真实平台
+          required: true

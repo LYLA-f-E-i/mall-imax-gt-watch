@@ -1,0 +1,25 @@
+services:
+  fairseat:
+    build: .
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    environment:
+      MODE: demo
+      HOST: 0.0.0.0
+      PORT: 8787
+      POLL_INTERVAL_SECONDS: 5
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN to a random value of at least 24 characters}
+    ports:
+      - 127.0.0.1:8787:8787
+    volumes:
+      - fairseat-data:/app/data
+
+volumes:
+  fairseat-data:

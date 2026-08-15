@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test
+      - if: matrix.node == 24 && matrix.os == 'ubuntu-latest'
+        run: npm run test:coverage
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: mall-imax-gt-watch:test
+      - name: Smoke test container
+        shell: bash
+        run: |
+          docker run -d --name fairseat-smoke -e ADMIN_TOKEN=ci-only-random-token-123456789 -p 127.0.0.1:8787:8787 mall-imax-gt-watch:test
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8787/healthz >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs fairseat-smoke
+          exit 1
