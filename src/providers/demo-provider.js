@@ -13,9 +13,10 @@ export class DemoProvider {
 
   constructor({ purchaseHosts }) {
     this.purchaseHosts = purchaseHosts;
-    this.purchaseUrl = purchaseHosts.includes('www.maoyan.com')
+    const purchaseHostSet = new Set(purchaseHosts);
+    this.purchaseUrl = purchaseHostSet.has('www.maoyan.com')
       ? 'https://www.maoyan.com/cinema/1485'
-      : purchaseHosts.includes('www.ruyifilm.com')
+      : purchaseHostSet.has('www.ruyifilm.com')
         ? 'https://www.ruyifilm.com/'
         : null;
     this.startsAt = new Date(Date.now() + 24 * 60 * 60 * 1_000).toISOString();

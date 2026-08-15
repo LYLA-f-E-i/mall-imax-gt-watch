@@ -22,6 +22,6 @@ test('RSS escapes untrusted movie and auditorium text', () => {
     'http://localhost:8787',
   );
   assert.match(result, /&lt;script&gt;/);
-  assert.doesNotMatch(result, /<script>/);
+  assert.equal(result.includes('<script>'), false);
   assert.match(result, /GT &amp; Laser/);
 });
